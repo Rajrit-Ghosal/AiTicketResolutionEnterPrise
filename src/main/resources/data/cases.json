@@ -1,0 +1,90 @@
+[
+  {
+    "ticketId": "INC001",
+    "ticketType": "INC",
+    "serviceName": "payment-service",
+    "environment": "prod",
+    "issueSummary": "Timeout in payment API while calling downstream bank gateway",
+    "errorSignature": "Read timed out",
+    "rootCause": "Downstream bank gateway latency",
+    "resolutionSteps": [
+      "Check bank gateway health dashboard",
+      "Increase payment-service downstream timeout from 3s to 8s",
+      "Restart payment-service pods if request threads are exhausted"
+    ],
+    "references": [
+      "Payment Service Runbook",
+      "Bank Gateway Dependency Notes"
+    ]
+  },
+  {
+    "ticketId": "INC002",
+    "ticketType": "INC",
+    "serviceName": "order-service",
+    "environment": "prod",
+    "issueSummary": "NullPointerException when order payload has missing customer address",
+    "errorSignature": "java.lang.NullPointerException",
+    "rootCause": "Missing null validation for optional customer address field",
+    "resolutionSteps": [
+      "Validate customer address before order transformation",
+      "Deploy patch with defensive null handling",
+      "Replay failed order messages from the retry queue"
+    ],
+    "references": [
+      "Order Service Validation Rules"
+    ]
+  },
+  {
+    "ticketId": "INC003",
+    "ticketType": "INC",
+    "serviceName": "user-service",
+    "environment": "prod",
+    "issueSummary": "Database connection failure because Hikari pool is exhausted",
+    "errorSignature": "HikariPool-1 - Connection is not available",
+    "rootCause": "Connection pool exhausted during traffic spike",
+    "resolutionSteps": [
+      "Check active DB connections",
+      "Increase maximum pool size after DB capacity validation",
+      "Review slow queries causing long connection hold time"
+    ],
+    "references": [
+      "User Service DB Operations",
+      "Database Capacity Runbook"
+    ]
+  },
+  {
+    "ticketId": "RITM001",
+    "ticketType": "RITM",
+    "serviceName": "payment-service",
+    "environment": "uat",
+    "issueSummary": "Request to update payment-service timeout configuration for partner testing",
+    "errorSignature": "configuration change",
+    "rootCause": "Partner sandbox responds slower than production dependency",
+    "resolutionSteps": [
+      "Update timeout property in UAT configuration",
+      "Restart payment-service UAT deployment",
+      "Run partner payment smoke test"
+    ],
+    "references": [
+      "Payment Service Configuration Guide"
+    ]
+  },
+  {
+    "ticketId": "INC004",
+    "ticketType": "INC",
+    "serviceName": "notification-service",
+    "environment": "prod",
+    "issueSummary": "Email notifications stuck because Kafka consumer lag is high",
+    "errorSignature": "consumer lag",
+    "rootCause": "Notification consumer instances were under-scaled",
+    "resolutionSteps": [
+      "Check Kafka consumer lag for notification topic",
+      "Scale notification-service consumers from 2 to 5",
+      "Verify email delivery backlog drains"
+    ],
+    "references": [
+      "Notification Service Runbook",
+      "Kafka Operations Guide"
+    ]
+  }
+]
